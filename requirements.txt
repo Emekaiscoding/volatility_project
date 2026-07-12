@@ -11,3 +11,4 @@ streamlit
 ipykernel
 plotly
 exchange_calendars
+arch

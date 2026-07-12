@@ -1,4 +1,5 @@
-.volatilty_model
-__pycache__/
-*.pyc
-.env
+Lib/
+Scripts/
+etc/
+pyvenv.cfg
+share/
