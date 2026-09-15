@@ -8,7 +8,7 @@ HEADERS = {
 }
 
 def get_asi_history(from_date="2020-01-01", to_date=None):
-    url = "https://www.ngxpulse.ng/api/ngxdata/indices/asi/history"
+    url = "https://koboterminal.com/api/ngxdata/indices/asi/history"
     params = {"from": from_date}
     if to_date:
         params["to"] = to_date
@@ -23,7 +23,7 @@ def get_asi_history(from_date="2020-01-01", to_date=None):
     return df
 
 def get_asi_snapshot():
-    url = "https://www.ngxpulse.ng/api/ngxdata/indices/ASI"
+    url = "https://koboterminal.com/api/ngxdata/indices/ASI"
     resp = requests.get(url, headers=HEADERS, timeout=15)
     resp.raise_for_status()
     return resp.json()["data"]
@@ -31,7 +31,7 @@ def get_asi_snapshot():
 if __name__ == "__main__":
     df = get_asi_history(from_date="2020-01-01")
     print(df.tail())
-    df.to_csv("ngx_asi_history.csv", index=False)
+    df.to_csv("raw/ngx_asi_history.csv", index=False)
 
     snapshot = get_asi_snapshot()
     print(snapshot)
